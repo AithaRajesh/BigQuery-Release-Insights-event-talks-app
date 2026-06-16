@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BigQuery Release Insights</title>
+    <meta name="description" content="A premium dashboard for tracking and sharing the latest Google Cloud BigQuery release notes and updates.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="glowing-orb-1"></div>
+    <div class="glowing-orb-2"></div>
+
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-database fa-fade" style="--fa-animation-duration: 3s;"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>BigQuery</h1>
+                    <span class="sub-brand">Release Insights</span>
+                </div>
+            </div>
+            <div class="controls">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search updates..." autocomplete="off">
+                </div>
+                <button id="refresh-btn" class="btn btn-primary" title="Refresh Release Notes">
+                    <span class="btn-text">Refresh</span>
+                    <i class="fa-solid fa-rotate refresh-icon" id="spinner"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-content">
+        <div class="filter-bar">
+            <button class="filter-btn active" data-type="all" id="filter-all">
+                <span class="filter-dot"></span> All Updates
+            </button>
+            <button class="filter-btn" data-type="feature" id="filter-feature">
+                <span class="filter-dot type-feature"></span> Features
+            </button>
+            <button class="filter-btn" data-type="issue" id="filter-issue">
+                <span class="filter-dot type-issue"></span> Issues
+            </button>
+            <button class="filter-btn" data-type="change" id="filter-change">
+                <span class="filter-dot type-change"></span> Changes
+            </button>
+            <button class="filter-btn" data-type="announcement" id="filter-announcement">
+                <span class="filter-dot type-announcement"></span> Announcements
+            </button>
+            <button class="filter-btn" data-type="breaking" id="filter-breaking">
+                <span class="filter-dot type-breaking"></span> Breaking
+            </button>
+        </div>
+
+        <!-- Feedback & Status Alerts -->
+        <div id="status-container" class="status-container hidden">
+            <div class="status-card" id="status-card">
+                <i id="status-icon" class="fa-solid"></i>
+                <span id="status-text">Loading releases...</span>
+            </div>
+        </div>
+
+        <!-- Timeline container -->
+        <div class="timeline-container">
+            <div class="timeline-line"></div>
+            <div id="timeline-list" class="timeline-list">
+                <!-- Dynamically populated via JS -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Tweet Composer Panel -->
+    <div id="tweet-drawer" class="tweet-drawer">
+        <div class="drawer-header">
+            <h3><i class="fa-brands fa-x-twitter"></i> Tweet Composer</h3>
+            <button id="close-drawer" class="close-btn" title="Close Composer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="drawer-body">
+            <p class="drawer-sub">Customize your tweet for the selected update:</p>
+            
+            <div class="tweet-card-preview">
+                <div class="preview-badge" id="preview-type-badge">Feature</div>
+                <div class="preview-text" id="preview-content-text">
+                    Select an update to start drafting your tweet.
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="custom-tweet-prefix">Add custom commentary (optional):</label>
+                <textarea id="custom-tweet-prefix" placeholder="e.g. This is a game changer! Or check out this new GCP update..." rows="3"></textarea>
+            </div>
+
+            <div class="tweet-preview-output">
+                <label>Final Tweet Preview:</label>
+                <div class="final-tweet-text" id="final-tweet-text"></div>
+                <div class="char-counter" id="char-counter">0 / 280</div>
+            </div>
+
+            <div class="drawer-actions">
+                <button id="tweet-submit-btn" class="btn btn-tweet">
+                    <i class="fa-brands fa-x-twitter"></i> Post to X (Twitter)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>BigQuery Release Notes Dashboard &copy; 2026. Made with ❤️ using Flask and Vanilla Web Tech.</p>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
